@@ -34,3 +34,12 @@ export const feedback = async (req, res) => {
   }
 
 }
+export const feedbackdata=async(req,res)=>{
+  try{
+const data= await Feedbacks.find();
+return res.status(200).json({success:true,message:"findeing all data sucessfully " ,data:data})
+
+  }catch(err){
+return res.status(500).json({success:false,message:"server error while get data from database"})
+  }
+}
